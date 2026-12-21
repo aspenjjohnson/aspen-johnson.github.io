@@ -1,107 +1,104 @@
-/* Xingjian Bai — site.js
- * Minimal, framework-free.
- * Features:
- *  - theme (dark/light) toggle with localStorage + dark default
- *  - bibtex toggle for each paper
- *  - publications filter toggle (Selected / All)
- *  - mobile nav toggle
- *  - scroll-spy to highlight active nav link
- */
-(function () {
+/* Aspen Jordan Johnson — adapted from Xingjian Bai’s site.js.
+   Load once at the end of the body or with defer. */
+(() => {
     'use strict';
-
-    // ---------- Theme ----------
-    var root = document.documentElement;
-    var themeBtn = document.querySelector('[data-theme-toggle]');
-
-    function applyTheme(t) {
-        if (t === 'dark' || t === 'light') {
-            root.setAttribute('data-theme', t);
-        } else {
-            root.removeAttribute('data-theme');
-        }
-        if (themeBtn) {
-            var isDark = t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            themeBtn.textContent = isDark ? '☀' : '☾';
-            themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-        }
+    const root = document.documentElement;
+    const theme = document.querySelector('[data-theme-toggle]');
+    function applyTheme(value) {
+        const light = value === 'light';
+        root.dataset.theme = light ? 'light' : 'dark';
+        if (!theme) return;
+        theme.textContent = light ? '☾' : '☀';
+        theme.title = light ? 'Switch to dark mode' : 'Switch to light mode';
+        theme.setAttribute('aria-label', theme.title);
     }
-    applyTheme(localStorage.getItem('theme') || 'dark');
-
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-            var current = root.getAttribute('data-theme');
-            var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            var next;
-            if (!current) next = systemDark ? 'light' : 'dark';
-            else if (current === 'dark') next = 'light';
-            else next = 'dark';
-            localStorage.setItem('theme', next);
-            applyTheme(next);
-        });
-    }
-
-    // ---------- Bibtex ----------
-    document.querySelectorAll('[data-bibtex-toggle]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var id = btn.getAttribute('data-bibtex-toggle');
-            var box = document.getElementById(id);
-            if (!box) return;
-            var isOpen = box.hasAttribute('open');
-            if (isOpen) box.removeAttribute('open');
-            else box.setAttribute('open', '');
-            btn.setAttribute('aria-expanded', String(!isOpen));
-        });
+    let saved = 'dark';
+    try {
+        saved = localStorage.getItem('portfolio-theme') || localStorage.getItem('theme');
+    } catch { /* Storage may be disabled. */ }
+    applyTheme(saved);
+    theme?.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+        try {
+            localStorage.setItem('theme', root.dataset.theme);
+            localStorage.removeItem('portfolio-theme');
+        } catch { /* Keep the choice for this page. */ }
     });
 
-    // ---------- Publications filter (Selected / All) ----------
-    var pubToggle = document.querySelector('.pub-toggle');
-    var pubList = document.querySelector('.pub-list[data-view]');
-    if (pubToggle && pubList) {
-        pubToggle.addEventListener('click', function (e) {
-            var btn = e.target.closest('button[data-view]');
-            if (!btn) return;
-            var view = btn.getAttribute('data-view');
-            pubList.setAttribute('data-view', view);
-            pubToggle.querySelectorAll('button[data-view]').forEach(function (b) {
-                var on = b === btn;
-                b.classList.toggle('active', on);
-                b.setAttribute('aria-selected', String(on));
+    // Match the .bibtex[open] rule in site.css.
+    for (const button of document.querySelectorAll('[data-bibtex-toggle]')) {
+        const box = document.getElementById(button.dataset.bibtexToggle);
+        if (!box) continue;
+        button.setAttribute('aria-controls', box.id);
+        button.setAttribute('aria-expanded', String(box.hasAttribute('open')));
+        button.addEventListener('click', () => {
+            button.setAttribute('aria-expanded', String(box.toggleAttribute('open')));
+        });
+    }
+
+    // Optional Selected / All controls for a longer publication list.
+    const filters = document.querySelector('.pub-toggle');
+    const papers = document.querySelector('.pub-list');
+    if (filters && papers) {
+        const buttons = filters.querySelectorAll('button[data-view]');
+        for (const button of buttons) {
+            button.addEventListener('click', () => {
+                papers.dataset.view = button.dataset.view;
+                for (const item of buttons) {
+                    item.classList.toggle('active', item === button);
+                    item.setAttribute('aria-selected', String(item === button));
+                }
             });
-        });
+        }
     }
 
-    // ---------- Mobile nav ----------
-    var navToggle = document.querySelector('.nav-toggle');
-    var navList = document.getElementById('nav-list');
-    if (navToggle && navList) {
-        navToggle.addEventListener('click', function () {
-            navList.classList.toggle('open');
-            var expanded = navToggle.getAttribute('aria-expanded') === 'true';
-            navToggle.setAttribute('aria-expanded', String(!expanded));
+    const menu = document.querySelector('.nav-toggle');
+    const list = document.getElementById('nav-list');
+    if (menu && list) {
+        function expand(open) {
+            list.classList.toggle('open', open);
+            menu.setAttribute('aria-expanded', String(open));
+            menu.textContent = open ? '×' : '☰';
+        }
+        menu.addEventListener('click', () => expand(!list.classList.contains('open')));
+        document.addEventListener('click', event => {
+            if (!event.target.closest('.nav') || event.target.closest('a')) expand(false);
         });
-        navList.addEventListener('click', function (e) {
-            if (e.target.closest('a')) navList.classList.remove('open');
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && list.classList.contains('open')) {
+                expand(false);
+                menu.focus();
+            }
         });
+        window.matchMedia('(max-width: 1020px)').addEventListener('change', () => expand(false));
     }
 
-    // ---------- Scroll spy ----------
-    var sections = Array.from(document.querySelectorAll('main section[id], main h2[id]'));
-    var navLinks = Array.from(document.querySelectorAll('.nav a.navlink'));
-
-    function setActive() {
-        var y = window.scrollY + 90;
-        var current = sections[0] && sections[0].id;
-
-        sections.forEach(function (s) {
-            if (s.offsetTop <= y) current = s.id;
-        });
-
-        navLinks.forEach(function (a) {
-            a.classList.toggle('active', a.getAttribute('href') === '#' + current);
-        });
+    // Only track on-page links. Preserve the notebook's aria-current="page".
+    const links = [...document.querySelectorAll('.nav a.navlink[href^="#"]')];
+    const entries = links.map(link => ({
+        link, section: document.getElementById(link.hash.slice(1))
+    })).filter(entry => entry.section);
+    if (!entries.length) return;
+    const nav = document.querySelector('.nav');
+    function update() {
+        const offset = (nav?.offsetHeight || 64) + 24;
+        const bottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+        let current = entries[0];
+        for (const entry of entries) {
+            if (entry.section.getBoundingClientRect().top <= offset) current = entry;
+        }
+        if (bottom && window.scrollY > 0) {
+            current = entries.find(entry => entry.link.hash === location.hash &&
+                entry.section.getBoundingClientRect().top >= offset - 10) || entries[entries.length - 1];
+        }
+        for (const entry of entries) {
+            entry.link.classList.toggle('active', entry === current);
+            if (entry === current) entry.link.setAttribute('aria-current', 'location');
+            else entry.link.removeAttribute('aria-current');
+        }
     }
-
-    window.addEventListener('scroll', setActive, { passive: true });
-    setActive();
+    for (const event of ['scroll', 'resize', 'hashchange', 'pageshow', 'load']) {
+        window.addEventListener(event, update, { passive: true });
+    }
+    update();
 })();
