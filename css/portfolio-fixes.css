@@ -1,0 +1,74 @@
+html body main :is(#about,#news,#research,#presentations,#publications,#projects) {
+  scroll-margin-top: calc(var(--nav-h,64px) + 16px);
+}
+.nav ul { gap: 14px; }
+.nav :is(.brand,.navlink) { white-space: nowrap; }
+#projects :is(img,video), #research :is(img,video), #publications video {
+  max-width: 100%; height: auto; object-fit: contain;
+}
+#projects img[src*="comingsoon" i] {
+  display: block; width: min(100%, 11rem); max-height: 7rem;
+  object-fit: contain; margin: 1rem auto; border-radius: 10px;
+}
+#projects .project-pair {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap: 2rem;
+}
+.project-pair h3 { font: 500 1.5rem/1.2 var(--font-serif,Georgia); margin: 0 0 .6rem; }
+.project-pair p { margin: 0; line-height: 1.65; }
+#research p + p { margin-top: .65rem; }
+#presentations .pub:not(:has(.thumb)) { grid-template-columns: minmax(0,1fr); }
+#publications .thumb video { width:100%; height:100%; background:#111; }
+@media(max-width:1020px) {
+  .nav ul { max-height:calc(100dvh - var(--nav-h,64px)); overflow:auto; gap:0; }
+}
+@media(prefers-reduced-motion: reduce) { html {scroll-behavior:auto} }
+
+/* ==================== RESEARCH MEDIA ==================== */
+
+#research .study {
+    display: grid;
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    gap: 36px;
+    align-items: center;
+}
+
+/* Enlarge research images and videos */
+#research .study img,
+#research .study video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    background: transparent;
+}
+
+/* Remove unnecessary container spacing */
+#research .study .thumb,
+#research .study .media,
+#research .study figure {
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    #research .study {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #research .study img,
+    #research .study video {
+        width: 100%;
+        height: auto;
+    }
+}
