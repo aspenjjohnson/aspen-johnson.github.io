@@ -72,14 +72,17 @@
 
 <body id="top">
 
-<!-- ==================== NAVIGATION ==================== -->
+    <!-- ==================== NAVIGATION ==================== -->
     <nav class="nav" aria-label="Primary">
         <div class="inner">
 
-            <!-- Personal branding -->
-            <a class="brand" href="#top">Aspen Jordan Johnson</a>
+            <!-- Personal logo -->
+            <a class="brand" href="#about" aria-label="Aspen Johnson home">
+                <span class="atom" aria-hidden="true">⚛</span>
+                Aspen Johnson
+            </a>
 
-            <!-- Mobile navigation toggle -->
+            <!-- Mobile navigation -->
             <button class="nav-toggle"
                     type="button"
                     aria-expanded="false"
@@ -88,27 +91,35 @@
                 ☰
             </button>
 
-            <!-- Navigation links -->
             <ul id="nav-list">
 
                 <li>
                     <a class="navlink" href="#about">About</a>
                 </li>
 
-                <li>
-                    <a class="navlink" href="#news">News</a>
-                </li>
+                <!-- Research dropdown -->
+                <li class="research-dropdown">
+                    <button class="dropdown-toggle"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="research-menu">
+                        Research <span aria-hidden="true">☰</span>
+                    </button>
 
-                <li>
-                    <a class="navlink" href="#research">Research</a>
-                </li>
-
-                <li>
-                    <a class="navlink" href="#presentations">Presentations</a>
-                </li>
-
-                <li>
-                    <a class="navlink" href="#publications">Publications</a>
+                    <div class="research-menu" id="research-menu" hidden>
+                        <a class="navlink" href="#research">
+                            Research Overview
+                        </a>
+                        <a class="navlink" href="#publications">
+                            Publications
+                        </a>
+                        <a class="navlink" href="#presentations">
+                            Presentations
+                        </a>
+                        <a class="navlink" href="#news">
+                            News
+                        </a>
+                    </div>
                 </li>
 
                 <li>
@@ -119,25 +130,20 @@
                     <a class="navlink" href="notebook.html">Notebook</a>
                 </li>
 
-                <!-- Academic CV -->
                 <li>
                     <a class="navlink"
                     href="img/AspJohnson_Resume_Dec2026.pdf"
                     target="_blank"
                     rel="noopener noreferrer">
-                        CV
-                        <i class="fa fa-external-link"
-                        aria-hidden="true"></i>
+                        Resume ↗
                     </a>
                 </li>
 
-                <!-- Light/Dark mode toggle -->
                 <li>
                     <button class="theme-btn"
                             type="button"
                             data-theme-toggle
-                            aria-label="Toggle dark mode"
-                            title="Toggle light/dark mode">
+                            aria-label="Toggle dark mode">
                         ☾
                     </button>
                 </li>
@@ -230,10 +236,6 @@
             </p>
 
             <div class="pill-row">
-                <a class="pill" href="mailto:aspjohnson@valdosta.edu">
-                    <i class="fa fa-envelope-o" aria-hidden="true"></i>
-                    Email
-                </a>
 
                 <a class="pill"  target ="blank" href="https://github.com/aspenjjohnson">
                     <i class="fa fa-github" aria-hidden="true"></i>
@@ -248,14 +250,6 @@
                 <a class="pill" target ="blank" href="https://www.linkedin.com/in/aspenjjohnson/">
                     <i class="fa fa-linkedin" aria-hidden="true"></i>
                     LinkedIn
-                </a>
-
-                <a class="pill"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   href="img/AspJohnson_Resume_Dec2026.pdf">
-                    <i class="ai ai-cv" aria-hidden="true"></i>
-                    Résumé
                 </a>
             </div>
         </div>

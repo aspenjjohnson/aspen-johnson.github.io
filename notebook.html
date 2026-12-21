@@ -4,25 +4,23 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 
-    <title>
-    From first principles | Aspen Jordan Johnson
-    </title>
+    <title>From First Principles | Aspen Jordan Johnson</title>
 
-    <meta name="description"
-        content="Aspen Jordan Johnson is an undergraduate
-        researcher and athlete at Valdosta State University studying
-        computational science, molecular dynamics,
-        statistical modeling, and complex physical systems." />
+<meta name="description"
+      content="A personal scientific notebook exploring mathematics,
+      computational physics, molecular dynamics, seismicity,
+      and the behavior of complex physical systems." />
 
-    <meta name="author"
-        content="Aspen Jordan Johnson" />
+<meta name="author"
+      content="Aspen Jordan Johnson" />
 
-    <meta property="og:title"
-        content="Aspen Jordan Johnson | Research Portfolio" />
+<meta property="og:title"
+      content="From First Principles | Aspen Jordan Johnson" />
 
-    <meta property="og:description"
-        content="Exploring complex systems through mathematics,
-        computational physics, and scientific simulation." />
+<meta property="og:description"
+      content="Research notes, mathematical derivations,
+      computational experiments, and questions I'm exploring
+      along the way." />
 
     <meta property="og:url"
         content="https://www.aspenjohnson.info/notebook.html" />
@@ -59,76 +57,112 @@
 
 <body id="top">
 
-<!-- ==================== NAVIGATION ==================== -->
-    <nav class="nav" aria-label="Primary">
-        <div class="inner">
+<nav class="nav" aria-label="Primary">
+    <div class="inner">
 
-            <!-- Personal branding -->
-            <a class="brand" href="index.html#about">Aspen Jordan Johnson</a>
+        <!-- Personal logo -->
+        <a class="brand"
+           href="index.html#about"
+           aria-label="Aspen Johnson home">
 
-            <!-- Mobile navigation toggle -->
-            <button class="nav-toggle"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="nav-list"
-                    aria-label="Toggle navigation">
-                ☰
-            </button>
+            <span class="atom" aria-hidden="true">⚛</span>
+            AJ.
+        </a>
 
-            <!-- Navigation links -->
-            <ul id="nav-list">
+        <!-- Mobile navigation -->
+        <button class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="nav-list"
+                aria-label="Toggle navigation">
+            ☰
+        </button>
 
-                <li>
-                    <a class="navlink" href="index.html#about">About</a></li>
-                <li><a class="navlink" href="index.html#news">News</a>
-                </li>
+        <ul id="nav-list">
 
-                <li>
-                    <a class="navlink" href="index.html#research">Research</a>
-                </li>
+            <!-- About -->
+            <li>
+                <a class="navlink" href="index.html#about">
+                    About
+                </a>
+            </li>
 
-                <li>
-                    <a class="navlink" href="index.html#presentations">Presentations</a>
-                </li>
+            <!-- Research dropdown -->
+            <li class="research-dropdown">
 
-                <li>
-                    <a class="navlink" href="index.html#publications">Publications</a>
-                </li>
+                <button class="dropdown-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="research-menu">
 
-                <li>
-                    <a class="navlink" href="index.html#projects">Projects</a>
-                </li>
+                    Research
+                    <span aria-hidden="true">⌄</span>
 
-                <li>
-                    <a class="navlink active" aria-current="page" href="notebook.html">Notebook</a>
-                </li>
+                </button>
 
-                <!-- Current résumé -->
-                <li>
-                    <a class="navlink"
-                    href="img/AspJohnson_Resume_Dec2026.pdf"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                        CV
-                        <i class="fa fa-external-link"
-                        aria-hidden="true"></i>
+                <div class="research-menu"
+                     id="research-menu"
+                     hidden>
+
+                    <a class="navlink" href="index.html#research">
+                        Research Overview
                     </a>
-                </li>
 
-                <!-- Light/Dark mode toggle -->
-                <li>
-                    <button class="theme-btn"
-                            type="button"
-                            data-theme-toggle
-                            aria-label="Toggle dark mode"
-                            title="Toggle light/dark mode">
-                        ☾
-                    </button>
-                </li>
+                    <a class="navlink" href="index.html#publications">
+                        Publications
+                    </a>
 
-            </ul>
-        </div>
-    </nav>
+                    <a class="navlink" href="index.html#presentations">
+                        Presentations
+                    </a>
+
+                    <a class="navlink" href="index.html#news">
+                        News
+                    </a>
+
+                </div>
+            </li>
+
+            <!-- Projects -->
+            <li>
+                <a class="navlink" href="index.html#projects">
+                    Projects
+                </a>
+            </li>
+
+            <!-- Notebook -->
+            <li>
+                <a class="navlink active"
+                   href="notebook.html"
+                   aria-current="page">
+                    Notebook
+                </a>
+            </li>
+
+            <!-- Curriculum Vitae -->
+            <li>
+                <a class="navlink"
+                   href="img/AspJohnson_Resume_Dec2026.pdf"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    CV ↗
+                </a>
+            </li>
+
+            <!-- Light/Dark mode -->
+            <li>
+                <button class="theme-btn"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Toggle dark mode"
+                        title="Toggle light/dark mode">
+                    ☾
+                </button>
+            </li>
+
+        </ul>
+    </div>
+</nav>
 
 <main class="wrap notes">
     <h1>From first principles</h1>

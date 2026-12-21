@@ -139,3 +139,53 @@
     style.addEventListener('load', update);
     update();
 })();
+
+/* ==================== RESEARCH DROPDOWN ==================== */
+
+(function () {
+    const dropdown = document.querySelector('.research-dropdown');
+    const toggle = document.querySelector('.dropdown-toggle');
+    const menu = document.getElementById('research-menu');
+
+    if (!dropdown || !toggle || !menu) return;
+
+    function setDropdown(open) {
+        toggle.setAttribute('aria-expanded', String(open));
+        menu.hidden = !open;
+    }
+
+    // Open and close dropdown
+    toggle.addEventListener('click', () => {
+        setDropdown(menu.hidden);
+    });
+
+    // Close when selecting a research section
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            setDropdown(false);
+        });
+    });
+
+    // Close when clicking elsewhere
+    document.addEventListener('click', event => {
+        if (!dropdown.contains(event.target)) {
+            setDropdown(false);
+        }
+    });
+
+    // Close when keyboard focus leaves the dropdown
+    dropdown.addEventListener('focusout', event => {
+        if (!dropdown.contains(event.relatedTarget)) {
+            setDropdown(false);
+        }
+    });
+
+    // Keyboard accessibility
+    dropdown.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !menu.hidden) {
+            event.stopPropagation();
+            setDropdown(false);
+            toggle.focus();
+        }
+    });
+})();
